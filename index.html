@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vali 🤍 Bonita</title>
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --gold: #d4af37;
+        --pink: #f8c8dc;
+        --card: rgba(255, 255, 255, 0.82);
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        --radius: 24px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Arial;
+        color: var(--text);
+        background: radial-gradient(
+            1200px 600px at 20% 10%,
+            rgba(212, 175, 55, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 500px at 80% 25%,
+            rgba(248, 200, 220, 0.25),
+            transparent 60%
+          ),
+          linear-gradient(180deg, #fff, #fafafa);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 18px 70px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 8px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        backdrop-filter: blur(10px);
+        white-space: nowrap;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--gold);
+        box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.18);
+      }
+
+      .pill {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(248, 200, 220, 0.35);
+        border: 1px solid rgba(248, 200, 220, 0.7);
+        color: #7a2f4a;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .hero {
+        margin-top: 18px;
+        border-radius: var(--radius);
+        padding: 34px 22px;
+        background: var(--card);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -40px;
+        background: conic-gradient(
+          from 180deg,
+          rgba(212, 175, 55, 0.18),
+          rgba(248, 200, 220, 0.2),
+          rgba(212, 175, 55, 0.18)
+        );
+        filter: blur(30px);
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        position: relative;
+        display: grid;
+        gap: 14px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 4.6vw, 54px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .name {
+        color: var(--gold);
+        text-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+      }
+
+      p {
+        margin: 0;
+        font-size: clamp(15px, 2.2vw, 18px);
+        color: var(--muted);
+        line-height: 1.65;
+        max-width: 62ch;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-size: 15px;
+        font-weight: 700;
+        transition: transform 0.12s ease, box-shadow 0.12s ease,
+          background 0.12s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--gold), #f1d27a);
+        color: #1a1a1a;
+        box-shadow: 0 14px 30px rgba(212, 175, 55, 0.25);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--text);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      .grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 14px;
+      }
+
+      .card {
+        grid-column: span 12;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: var(--radius);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+        backdrop-filter: blur(10px);
+      }
+
+      @media (min-width: 760px) {
+        .card.c1 {
+          grid-column: span 7;
+        }
+        .card.c2 {
+          grid-column: span 5;
+        }
+        .card.c3 {
+          grid-column: span 12;
+        }
+      }
+
+      .mini-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        margin-bottom: 10px;
+      }
+
+      .quote {
+        padding: 14px 14px;
+        border-radius: 16px;
+        border: 1px dashed rgba(212, 175, 55, 0.55);
+        background: rgba(212, 175, 55, 0.08);
+        color: #3b2f10;
+        line-height: 1.6;
+      }
+
+      .gold {
+        color: var(--gold);
+        font-weight: 900;
+      }
+
+      /* Typewriter */
+      .typewrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        width: fit-content;
+        max-width: 100%;
+      }
+
+      .type {
+        font-weight: 900;
+        color: #111827;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 2px solid rgba(17, 24, 39, 0.65);
+        width: 0ch;
+        animation: typing 4.2s steps(42, end) forwards,
+          blink 0.9s step-end infinite;
+        max-width: 100%;
+      }
+
+      @keyframes typing {
+        to {
+          width: 42ch;
+        }
+      }
+
+      @keyframes blink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .typewrap {
+          width: 100%;
+        }
+        .type {
+          white-space: normal;
+          width: auto;
+          border-right: none;
+          animation: none;
+        }
+      }
+
+      /* Escena pareja */
+      .scene {
+        margin-top: 10px;
+        border-radius: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.95),
+          rgba(250, 250, 250, 0.9)
+        );
+        overflow: hidden;
+        position: relative;
+        height: 125px;
+        --walk-duration: 12s;
+      }
+
+      .road {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 36px;
+        background: linear-gradient(
+          90deg,
+          rgba(212, 175, 55, 0.08),
+          rgba(248, 200, 220, 0.12)
+        );
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .moon {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        width: 52px;
+        height: 52px;
+        border-radius: 999px;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #ffffff,
+          #f5f5f5 55%,
+          #e9e9e9
+        );
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .star {
+        position: absolute;
+        font-size: 14px;
+        opacity: 0.75;
+        animation: twinkle 2.6s ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        50% {
+          transform: scale(1.2);
+          opacity: 1;
+        }
+      }
+
+      .couple {
+        position: absolute;
+        left: -140px;
+        bottom: 18px;
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        animation: coupleWalk var(--walk-duration) linear infinite;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.1));
+      }
+
+      @keyframes coupleWalk {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(calc(100vw + 220px));
+        }
+      }
+
+      .couple.pause {
+        animation-play-state: paused;
+      }
+
+      .person {
+        position: relative;
+        width: 30px;
+        height: 56px;
+      }
+
+      .person .head {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        margin: 0 auto 6px;
+        background: rgba(0, 0, 0, 0.12);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .person .body {
+        width: 26px;
+        height: 30px;
+        border-radius: 12px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .leg {
+        position: absolute;
+        bottom: 0;
+        width: 6px;
+        height: 18px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.16);
+        transform-origin: top center;
+        animation: step 0.75s ease-in-out infinite;
+      }
+
+      .leg.l1 {
+        left: 9px;
+      }
+      .leg.l2 {
+        left: 16px;
+        animation-delay: 0.35s;
+      }
+
+      @keyframes step {
+        0%,
+        100% {
+          transform: rotate(10deg);
+        }
+        50% {
+          transform: rotate(-14deg);
+        }
+      }
+
+      .arm {
+        position: absolute;
+        top: 30px;
+        width: 14px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.14);
+      }
+      .boy .arm {
+        right: -6px;
+        transform: rotate(10deg);
+      }
+      .girl .arm {
+        left: -6px;
+        transform: rotate(-10deg);
+      }
+
+      .hands {
+        position: absolute;
+        left: 50%;
+        top: 36px;
+        transform: translateX(-50%);
+        font-size: 14px;
+        animation: pulse 1.2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        50% {
+          transform: translateX(-50%) scale(1.12);
+        }
+      }
+
+      .girl .body {
+        background: rgba(248, 200, 220, 0.45);
+        border: 1px solid rgba(248, 200, 220, 0.8);
+      }
+      .girl .hair {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 22px;
+        height: 14px;
+        border-radius: 999px 999px 12px 12px;
+        background: rgba(0, 0, 0, 0.22);
+      }
+
+      .boy .body {
+        background: rgba(212, 175, 55, 0.18);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+      }
+
+      /* Texto final al llegar a la luna */
+      .forever-text {
+        position: absolute;
+        right: 90px;
+        top: 24px;
+        font-weight: 900;
+        font-size: 14px;
+        color: #1f2937;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 8px 14px;
+        border-radius: 999px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+        transition: all 0.8s ease;
+        pointer-events: none;
+      }
+      .forever-text.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      @media (max-width: 480px) {
+        .forever-text {
+          right: 14px;
+          left: 14px;
+          text-align: center;
+          top: 18px;
+          font-size: 13px;
+        }
+      }
+
+      /* Contador */
+      .count {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .count .box {
+        text-align: center;
+        padding: 12px 10px;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: rgba(255, 255, 255, 0.85);
+      }
+      .count .num {
+        font-size: 22px;
+        font-weight: 950;
+        color: #111827;
+      }
+      .count .lab {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 30;
+      }
+      .modal.show {
+        display: flex;
+      }
+      .modal-card {
+        width: min(720px, 100%);
+        background: #fff;
+        border-radius: 26px;
+        padding: 22px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .modal-card h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+      .close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.05);
+      }
+      .close:hover {
+        transform: scale(1.03);
+      }
+
+      /* Corazones */
+      .heart {
+        position: fixed;
+        bottom: -40px;
+        font-size: 18px;
+        pointer-events: none;
+        animation: floatUp linear forwards;
+        z-index: 40;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
+      }
+      @keyframes floatUp {
+        from {
+          transform: translateY(0) translateX(0) scale(1);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-120vh) translateX(var(--drift)) scale(1.35);
+          opacity: 0;
+        }
+      }
+
+      footer {
+        margin-top: 22px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* CARTA NO EDITABLE */
+      .letter {
+        border-radius: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(255, 255, 255, 0.85)
+          ),
+          repeating-linear-gradient(
+            to bottom,
+            rgba(212, 175, 55, 0.06),
+            rgba(212, 175, 55, 0.06) 26px,
+            rgba(248, 200, 220, 0.06) 26px,
+            rgba(248, 200, 220, 0.06) 52px
+          );
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+      }
+
+      .letter-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        background: rgba(255, 255, 255, 0.75);
+        flex-wrap: wrap;
+      }
+
+      .letter-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .letter-actions button {
+        padding: 10px 14px;
+        font-size: 14px;
+      }
+
+      .letter-read {
+        padding: 16px 14px 18px;
+        line-height: 1.9;
+        color: #111827;
+      }
+
+      .letter-read p {
+        margin: 0 0 12px;
+        color: #111827;
+      }
+
+      .letter-footer {
+        padding: 10px 14px;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        background: rgba(255, 255, 255, 0.75);
+        color: rgba(107, 114, 128, 0.95);
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      @media (max-width: 480px) {
+        .letter-actions {
+          width: 100%;
+        }
+        .letter-actions button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="badge">
+          <span class="dot"></span>
+          <span>Para <strong>Mi Gordita</strong></span>
+        </div>
+        <div class="badge">
+          <span class="pill">✨C + V🤍 = para siempre</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-inner">
+          <h1>
+            Mi <span class="name"> Vali 🤍 bonita</span>,<br />
+            eres mi amor bonito.
+          </h1>
+
+          <div class="typewrap" title="Mensaje especial">
+            <span>🌙</span>
+            <div class="type" id="typeText">
+              Te amo de aquí a la luna, a pasito de tortuga 🐢
+            </div>
+          </div>
+
+          <p>
+            Mi día especial:
+            <span class="gold">30 de noviembre del 2025</span>. Mi amor, no sé
+            en qué momento te volviste mi pensamiento favorito, pero ahora eres
+            mi para siempre. 🤍
+          </p>
+
+          <div class="scene" aria-label="Pareja caminando juntos hacia la luna">
+            <div class="moon"></div>
+
+            <div class="forever-text" id="foreverText">
+              Vali, contigo para siempre 🤍
+            </div>
+
+            <div class="star" style="left: 20px; top: 26px">✨</div>
+            <div
+              class="star"
+              style="left: 110px; top: 16px; animation-delay: 0.4s"
+            >
+              ✦
+            </div>
+            <div
+              class="star"
+              style="left: 190px; top: 32px; animation-delay: 0.8s"
+            >
+              ✨
+            </div>
+            <div
+              class="star"
+              style="left: 290px; top: 18px; animation-delay: 1.1s"
+            >
+              ✦
+            </div>
+
+            <div class="couple" aria-hidden="true" id="couple">
+              <div class="person boy">
+                <div class="head"></div>
+                <div class="body"></div>
+                <div class="arm"></div>
+                <div class="leg l1"></div>
+                <div class="leg l2"></div>
+              </div>
+
+              <div class="hands">🤍</div>
+
+              <div class="person girl">
+                <div class="hair"></div>
+                <div class="head"></div>
+                <div class="body"></div>
+                <div class="arm"></div>
+                <div class="leg l1"></div>
+                <div class="leg l2"></div>
+              </div>
+            </div>
+
+            <div class="road"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="btnSurprise">
+              Abrir sorpresa 💛
+            </button>
+            <button class="btn-ghost" id="btnHearts">
+              Lluvia de corazones 🤍
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card c1">
+          <div class="mini-title">
+            <span class="pill">Mensajito</span>
+            <span>Para ti</span>
+          </div>
+          <div class="quote" id="quoteBox">
+            “No te pienso soltar, ni hoy ni nunca.”
+          </div>
+        </article>
+
+        <article class="card c2">
+          <div class="mini-title">
+            <span class="pill">Contador</span>
+            <span>para nuestro primer añito</span>
+          </div>
+
+          <div class="count" id="countdown">
+            <div class="box">
+              <div class="num" id="d">--</div>
+              <div class="lab">Días</div>
+            </div>
+            <div class="box">
+              <div class="num" id="h">--</div>
+              <div class="lab">Horas</div>
+            </div>
+            <div class="box">
+              <div class="num" id="m">--</div>
+              <div class="lab">Min</div>
+            </div>
+            <div class="box">
+              <div class="num" id="s">--</div>
+              <div class="lab">Seg</div>
+            </div>
+          </div>
+
+          <p style="margin-top: 10px">
+            Falta poquito (o muchito 😄), pero yo camino contigo para toda mi
+            vida, <span class="gold">pasito a pasito</span>.
+          </p>
+        </article>
+
+        <article class="card c3">
+          <div class="mini-title">
+            <span class="pill">3 cosas</span>
+            <span>que amo de ti</span>
+          </div>
+          <ul
+            style="
+              margin: 0;
+              padding-left: 18px;
+              color: var(--muted);
+              line-height: 1.9;
+            "
+          >
+            <li>Tu forma de ser, tan bonita y única (me encanta).</li>
+            <li>Tu pancita mi amor.</li>
+            <li>
+              Cómo suena tu nombre con mi apellido:
+              <span class="gold">Valeria Mayra Sosa Valdivia de Marcos</span>.
+            </li>
+          </ul>
+        </article>
+
+        <!-- CARTA (NO EDITABLE) -->
+        <article class="card">
+          <div class="mini-title">
+            <span class="pill">Carta</span>
+            <span>Para mi BB</span>
+          </div>
+
+          <p style="margin-bottom: 10px">
+            Esta carta es solo para ti,
+            <span class="gold">Mi Vali 🤍 bonita</span>.
+          </p>
+
+          <div class="letter">
+            <div class="letter-top">
+              <div><strong>Para: Valeria Mayra</strong> 💌</div>
+              <div class="letter-actions">
+                <button class="btn-primary" id="btnCopyLetter" type="button">
+                  Copiar carta 🤍
+                </button>
+              </div>
+            </div>
+
+            <div class="letter-read" id="letterRead">
+              <p><strong>Mi amor bonito,</strong></p>
+              <p>
+                Mi AMOR, gracias por existir, por tu forma de mirarme, por tu
+                ternura y por la manera tan bonita en la que sin darte cuenta me
+                haces sentir.
+              </p>
+              <p>
+                No te prometo perfección, pero sí te prometo estar, cuidarte,
+                respetarte y elegirte siempre mi amor.
+              </p>
+              <p>
+                Y tambien te prometo mi amor aprender sobre maquillaje jeje se
+                que me falta bastante de eso, y se que mi mujer osea tu mi amor
+                eres maquilladora profesional, asi que no me debo quedar atras
+                mi reina.
+              </p>
+              <p>
+                Amo cada beso que me das, cada abrazo, cada apodo y cada secreto
+                que me dices en mi orejita mi amor jejeje..... te amo mi reina
+              </p>
+              <p>
+                Y como te lo prometi mi amor , quiero casarme contigo, quiero
+                tener una familia contigo, quiero envejecer a tu lado, quiero
+                ser tu hombre para toda la vida. Lo nuestro es para Siempre
+              </p>
+              <p>
+                Ninguna media de tiempo sera suficiente contigo, empecemos con
+                un POR SIEMPRE
+              </p>
+              <p style="margin-top: 16px">
+                <strong>Con amor,</strong><br />
+                Tu hombre 🤍,TE AMA tu Carlitos
+              </p>
+            </div>
+
+            <div class="letter-footer">Te amo ✨</div>
+          </div>
+        </article>
+      </section>
+
+      <footer>Hecho con 🤍 para <span class="gold">mi amor</span>.</footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+      <div class="modal-card">
+        <button class="close" id="btnClose" aria-label="Cerrar">✕</button>
+        <h2>Sorpresa ✨</h2>
+        <p style="color: #374151; max-width: 62ch; line-height: 1.7">
+          Mi reina… si algún día dudas, vuelve aquí y lee esto:
+          <strong>te elijo</strong> en lo simple, en lo bonito y en lo real. Te
+          amo de aquí a la luna 🌙, a pasito de tortuga 🐢.
+        </p>
+        <div
+          style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap"
+        >
+          <button class="btn-primary" id="btnMoreHearts">
+            Más corazones 🤍
+          </button>
+          <button class="btn-ghost" id="btnChangeMsg">
+            Cambiar mensaje ✍️
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById("modal");
+      const btnSurprise = document.getElementById("btnSurprise");
+      const btnClose = document.getElementById("btnClose");
+      const btnHearts = document.getElementById("btnHearts");
+      const btnMoreHearts = document.getElementById("btnMoreHearts");
+      const btnChangeMsg = document.getElementById("btnChangeMsg");
+      const quoteBox = document.getElementById("quoteBox");
+
+      const messages = [
+        "“Daría la vuelta al mundo y no encontraría a nadie como tú”",
+        "“Contigo, el futuro no da miedo.”",
+        "“Creceré y envejeceré a tu lado.”",
+        "“De la mano, para siempre.”",
+        "“Te volvería a pedirte como mi novia un millón de veces más.”",
+      ];
+
+      function rainHearts(count) {
+        const hearts = ["🤍", "✨", "💛", "🌸", "🌙"];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("div");
+          el.className = "heart";
+          el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.animationDuration = 3.5 + Math.random() * 2.8 + "s";
+          el.style.setProperty("--drift", Math.random() * 120 - 60 + "px");
+          el.style.fontSize = 16 + Math.random() * 18 + "px";
+          document.body.appendChild(el);
+          el.addEventListener("animationend", () => el.remove());
+        }
+      }
+
+      btnSurprise.addEventListener("click", () => {
+        modal.classList.add("show");
+        rainHearts(18);
+      });
+      btnClose.addEventListener("click", () => modal.classList.remove("show"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("show");
+      });
+
+      btnHearts.addEventListener("click", () => rainHearts(14));
+      btnMoreHearts.addEventListener("click", () => rainHearts(24));
+
+      btnChangeMsg.addEventListener("click", () => {
+        const m = messages[Math.floor(Math.random() * messages.length)];
+        quoteBox.textContent = m;
+        rainHearts(10);
+      });
+
+      // Contador hacia 30/11 (si ya pasó, cuenta al próximo 30/11)
+      const dEl = document.getElementById("d");
+      const hEl = document.getElementById("h");
+      const mEl = document.getElementById("m");
+      const sEl = document.getElementById("s");
+
+      function getNextTarget() {
+        const now = new Date();
+        let base = new Date(2025, 10, 30, 0, 0, 0);
+        if (now > base) base = new Date(now.getFullYear() + 1, 10, 30, 0, 0, 0);
+        return base;
+      }
+
+      let target = getNextTarget();
+
+      function tick() {
+        const now = new Date();
+        let diff = target - now;
+
+        if (diff <= 0) {
+          target = getNextTarget();
+          diff = target - now;
+        }
+
+        const sec = Math.floor(diff / 1000);
+        const days = Math.floor(sec / 86400);
+        const hours = Math.floor((sec % 86400) / 3600);
+        const mins = Math.floor((sec % 3600) / 60);
+        const secs = sec % 60;
+
+        dEl.textContent = String(days);
+        hEl.textContent = String(hours).padStart(2, "0");
+        mEl.textContent = String(mins).padStart(2, "0");
+        sEl.textContent = String(secs).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Copiar carta (no editable)
+      const btnCopyLetter = document.getElementById("btnCopyLetter");
+      const letterRead = document.getElementById("letterRead");
+
+      btnCopyLetter.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(letterRead.innerText.trim());
+          rainHearts(10);
+          btnCopyLetter.textContent = "¡Copiado! 🤍";
+          setTimeout(
+            () => (btnCopyLetter.textContent = "Copiar carta 🤍"),
+            1200
+          );
+        } catch (e) {
+          alert("No se pudo copiar. Intenta copiar manualmente.");
+        }
+      });
+
+      // Mensaje al llegar a la luna (pausa + texto)
+      const couple = document.getElementById("couple");
+      const foreverText = document.getElementById("foreverText");
+
+      const WALK_DURATION = 12000; // 12s
+      const SHOW_TIME = 2800;
+
+      function showForeverMessage() {
+        couple.classList.add("pause");
+        foreverText.classList.add("show");
+        rainHearts(8);
+
+        setTimeout(() => {
+          foreverText.classList.remove("show");
+          couple.classList.remove("pause");
+        }, SHOW_TIME);
+      }
+
+      setInterval(showForeverMessage, WALK_DURATION);
+    </script>
+  </body>
+</html>
